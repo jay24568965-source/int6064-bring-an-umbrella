@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>下雨要不要带伞？ | Parsons: if / then / else</title>
+  <title>Should I Bring an Umbrella? | Parsons: if / then / else</title>
   <style>
     :root {
       --ink: #1a2332;
@@ -129,42 +129,43 @@
 <body>
   <header class="app-header">
     <div>
-      <h1 id="title">下雨要不要带伞？</h1>
-      <p class="sub" id="subtitle">Parsons problem：把打乱的代码块排成 if / then / else</p>
+      <h1 id="title">Should I Bring an Umbrella?</h1>
+      <p class="sub" id="subtitle">Parsons problem: arrange the shuffled blocks into if / then / else</p>
     </div>
     <div class="tools">
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="btn-hans" aria-pressed="true">简体</button>
+        <button type="button" id="btn-en" aria-pressed="true">English</button>
+        <button type="button" id="btn-hans" aria-pressed="false">简体</button>
         <button type="button" id="btn-hant" aria-pressed="false">繁體</button>
       </div>
-      <button type="button" id="btn-demo" title="Fixed shuffle for filming">演示用打乱</button>
-      <button type="button" id="btn-hide-d" title="Scaffolding: hide distractors">隐藏 distractor</button>
-      <button type="button" id="btn-reset">重置</button>
+      <button type="button" id="btn-demo" title="Fixed shuffle for filming">Demo shuffle</button>
+      <button type="button" id="btn-hide-d" title="Scaffolding: hide distractors">Hide distractors</button>
+      <button type="button" id="btn-reset">Reset</button>
     </div>
   </header>
 
   <main>
     <section class="intro">
-      <p id="intro-text"></p>
+      <p id="intro-text">Remember the Unplugged cards: <strong>if</strong> it is raining, <strong>then</strong> bring an umbrella, <strong>else</strong> leave the umbrella at home. Drag the blocks you need to the right (or press Add). Two blocks are distractors written on purpose. Do not use them. Predict first, then run.</p>
       <div class="legend">
         <span><i class="swatch" style="background:var(--if)"></i>IF</span>
         <span><i class="swatch" style="background:var(--then)"></i>THEN</span>
         <span><i class="swatch" style="background:var(--else)"></i>ELSE</span>
-        <span><i class="swatch" style="background:var(--leave)"></i>ELSE 动作</span>
+        <span><i class="swatch" style="background:var(--leave)"></i><span id="legend-else">ELSE action</span></span>
       </div>
     </section>
 
     <section class="workspace">
       <div class="col" id="bank-col">
-        <h2 id="bank-title">左边：打乱的代码块</h2>
+        <h2 id="bank-title">Left: shuffled blocks</h2>
         <div class="stack" id="bank" data-zone="bank"></div>
       </div>
       <div class="col program" id="program-col">
-        <h2 id="program-title">右边：你的程序</h2>
+        <h2 id="program-title">Right: your program</h2>
         <div class="stack" id="program" data-zone="program"></div>
         <div class="actions">
-          <button type="button" class="primary" id="btn-check">Check 检查</button>
-          <button type="button" id="btn-hint">提示 Hint</button>
+          <button type="button" class="primary" id="btn-check">Check</button>
+          <button type="button" id="btn-hint">Hint</button>
         </div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </div>
@@ -172,15 +173,15 @@
 
     <section class="run-panel">
       <div>
-        <h2 id="run-title">先预测，再运行</h2>
-        <p id="predict-label">如果输入 yes，你觉得程序会输出什么？</p>
+        <h2 id="run-title">Predict, then run</h2>
+        <p id="predict-label">If the input is yes, what do you think the program will print?</p>
         <div class="predict">
-          <button type="button" class="chip" id="pred-bring" aria-pressed="false">带上雨伞</button>
-          <button type="button" class="chip" id="pred-leave" aria-pressed="false">把伞留在家里</button>
+          <button type="button" class="chip" id="pred-bring" aria-pressed="false">Bring an umbrella</button>
+          <button type="button" class="chip" id="pred-leave" aria-pressed="false">Leave the umbrella</button>
         </div>
         <div class="actions">
-          <button type="button" class="success" id="btn-yes">运行：下雨 yes</button>
-          <button type="button" class="warning" id="btn-no">运行：没下雨 no</button>
+          <button type="button" class="success" id="btn-yes">Run: raining yes</button>
+          <button type="button" class="warning" id="btn-no">Run: not raining no</button>
         </div>
         <pre class="output" id="output"></pre>
       </div>
@@ -218,13 +219,13 @@
             </g>
           </svg>
         </div>
-        <p class="legend" id="scene-caption">先运行程序，再看人物带不带伞。</p>
+        <p class="legend" id="scene-caption">Run the program to see whether the person brings an umbrella.</p>
       </div>
     </section>
   </main>
 
   <pre id="selftest-results"></pre>
-  <footer id="footer">INT6064 Individual Teaching Module · SU JUNHUA 11750909 · 下雨要不要带伞</footer>
+  <footer id="footer">INT6064 Individual Teaching Module · SU JUNHUA 11750909 · Should I Bring an Umbrella?</footer>
 
   <script>
   (function () {
@@ -234,6 +235,69 @@
     const DEMO_SHUFFLE = ["if_no", "else_leave", "input", "always_bring", "then_bring", "else", "if_yes"];
 
     const I18N = {
+      en: {
+        title: "Should I Bring an Umbrella?",
+        subtitle: "Parsons problem: arrange the shuffled blocks into if / then / else",
+        intro: "Remember the Unplugged cards: <strong>if</strong> it is raining, <strong>then</strong> bring an umbrella, <strong>else</strong> leave the umbrella at home. Drag the blocks you need to the right (or press Add). Two blocks are distractors written on purpose. Do not use them. Predict first, then run.",
+        bank: "Left: shuffled blocks",
+        program: "Right: your program",
+        check: "Check",
+        hint: "Hint",
+        reset: "Reset",
+        demo: "Demo shuffle",
+        hide: "Hide distractors",
+        show: "Show distractors",
+        runTitle: "Predict, then run",
+        predict: "If the input is yes, what do you think the program will print?",
+        predBring: "Bring an umbrella",
+        predLeave: "Leave the umbrella",
+        runYes: "Run: raining yes",
+        runNo: "Run: not raining no",
+        scene: "Run the program to see whether the person brings an umbrella.",
+        add: "Add",
+        up: "Move up",
+        down: "Move down",
+        remove: "Remove",
+        emptyCheck: "Move the blocks to the right, then press Check.",
+        correct: "Correct. This if / then / else matches the algorithm on the cards. Next, run yes and no to do evaluation.",
+        usedIfNo: "You used a distractor: if raining == \"no\": reverses the decision. Move it back and use if raining == \"yes\":.",
+        usedAlways: "You used a distractor: a print that is not indented always runs. It is not an action inside THEN or ELSE. Move it back.",
+        needInputFirst: "Put the question block at the top.",
+        needIfYes: "After the question, use if raining == \"yes\":. Do not skip the condition.",
+        needThen: "Under if, place the indented THEN action: print(\"Bring an umbrella.\").",
+        needElse: "After the THEN action, add else:.",
+        needElseAction: "Under else, place the indented ELSE action: print(\"Leave the umbrella.\").",
+        extra: "There is an extra block, or the order is still wrong. Match the cards: IF, THEN action, ELSE, ELSE action.",
+        swapped: "The THEN and ELSE actions look swapped. When it is raining, the person should bring the umbrella, not leave it.",
+        hints: [
+          "Put the question block at the top.",
+          "Use if raining == \"yes\":, not if raining == \"no\":.",
+          "Under if, indent \"Bring an umbrella.\" Then else, then indent \"Leave the umbrella.\" Leave the distractors on the left."
+        ],
+        noMoreHints: "No hints left. Check the order against the Unplugged scenario board.",
+        outputPrefix: "Output:",
+        runEmpty: "Arrange the program before you run it.",
+        runNoIf: "There is no if yet, so the program cannot decide.",
+        elseFirst: "else cannot appear on its own. An if has to come first.",
+        bring: "Bring an umbrella.",
+        leave: "Leave the umbrella.",
+        always: "You must bring an umbrella today.",
+        sceneBring: "Raining: the person brought an umbrella.",
+        sceneLeave: "Not raining: the umbrella stays by the door.",
+        predRight: "Your prediction was right.",
+        predWrong: "Your prediction does not match the output. Look again at THEN and ELSE.",
+        legendElse: "ELSE action",
+        footer: "INT6064 Individual Teaching Module · SU JUNHUA 11750909 · Should I Bring an Umbrella?",
+        codes: {
+          input: 'raining = input("Is it raining? (yes/no): ")',
+          if_yes: 'if raining == "yes":',
+          then_bring: 'print("Bring an umbrella.")',
+          else: "else:",
+          else_leave: 'print("Leave the umbrella.")',
+          if_no: 'if raining == "no":',
+          always_bring: 'print("You must bring an umbrella today.")'
+        }
+      },
       hans: {
         title: "下雨要不要带伞？",
         subtitle: "Parsons problem：把打乱的代码块排成 if / then / else",
@@ -285,6 +349,8 @@
         sceneLeave: "没下雨：雨伞留在家门口。",
         predRight: "预测正确。",
         predWrong: "预测和输出不一样，再看 THEN / ELSE 的位置。",
+        legendElse: "ELSE 动作",
+        footer: "INT6064 Individual Teaching Module · SU JUNHUA 11750909 · 下雨要不要带伞",
         codes: {
           input: 'raining = input("现在下雨吗？(yes/no): ")',
           if_yes: 'if raining == "yes":',
@@ -346,6 +412,8 @@
         sceneLeave: "沒下雨：雨傘留在家門口。",
         predRight: "預測正確。",
         predWrong: "預測和輸出不一樣，再看 THEN / ELSE 的位置。",
+        legendElse: "ELSE 動作",
+        footer: "INT6064 Individual Teaching Module · SU JUNHUA 11750909 · 下雨要不要帶傘",
         codes: {
           input: 'raining = input("現在下雨嗎？(yes/no): ")',
           if_yes: 'if raining == "yes":',
@@ -369,13 +437,17 @@
     };
 
     const state = {
-      lang: "hans",
+      lang: "en",
+      sceneResult: null,
+      lastAnswer: null,
       bank: DEMO_SHUFFLE.slice(),
       program: [],
       hintsUsed: 0,
       hideDistractors: false,
       predictYes: null,
-      dragId: null
+      dragId: null,
+      feedbackKey: null,
+      hintIndex: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -474,8 +546,14 @@
       $("pred-leave").textContent = x.predLeave;
       $("btn-yes").textContent = x.runYes;
       $("btn-no").textContent = x.runNo;
-      if (!$("scene-caption").dataset.locked) $("scene-caption").textContent = x.scene;
-      document.documentElement.lang = state.lang === "hans" ? "zh-Hans" : "zh-Hant";
+      $("legend-else").textContent = x.legendElse;
+      $("footer").textContent = x.footer;
+      if (state.sceneResult === true) $("scene-caption").textContent = x.sceneBring;
+      else if (state.sceneResult === false) $("scene-caption").textContent = x.sceneLeave;
+      else $("scene-caption").textContent = x.scene;
+      document.title = x.title + " | Parsons: if / then / else";
+      document.documentElement.lang = state.lang === "hans" ? "zh-Hans" : state.lang === "hant" ? "zh-Hant" : "en";
+      $("btn-en").setAttribute("aria-pressed", state.lang === "en" ? "true" : "false");
       $("btn-hans").setAttribute("aria-pressed", state.lang === "hans" ? "true" : "false");
       $("btn-hant").setAttribute("aria-pressed", state.lang === "hant" ? "true" : "false");
     }
@@ -594,8 +672,21 @@
       box.textContent = text;
     }
 
+    function showStoredFeedback() {
+      if (state.feedbackKey) {
+        const result = checkOrder(state.program);
+        setFeedback(result.ok ? "ok" : "bad", t()[state.feedbackKey]);
+      } else if (state.hintIndex === "done") {
+        setFeedback("", t().noMoreHints);
+      } else if (typeof state.hintIndex === "number") {
+        setFeedback("", t().hints[state.hintIndex]);
+      }
+    }
+
     function doCheck() {
       const result = checkOrder(state.program);
+      state.feedbackKey = result.key;
+      state.hintIndex = null;
       setFeedback(result.ok ? "ok" : "bad", t()[result.key]);
       return result;
     }
@@ -612,11 +703,13 @@
       sun.style.display = raining ? "none" : "block";
       hand.style.display = brought ? "block" : "none";
       door.style.display = brought ? "none" : "block";
+      state.sceneResult = brought;
       $("scene-caption").dataset.locked = "1";
       $("scene-caption").textContent = brought ? t().sceneBring : t().sceneLeave;
     }
 
     function doRun(answer) {
+      state.lastAnswer = answer;
       const result = runProgram(state.program, answer);
       const out = $("output");
       if (!result.ok) {
@@ -631,7 +724,7 @@
       }
       out.textContent = msg;
       const raining = isYes(answer);
-      const brought = result.output.indexOf("带上雨伞") >= 0 || result.output.indexOf("帶上雨傘") >= 0;
+      const brought = result.output.indexOf(t().bring) >= 0;
       updateScene(raining, brought);
       return result;
     }
@@ -654,9 +747,12 @@
       $("pred-leave").setAttribute("aria-pressed", "false");
       $("output").textContent = "";
       setFeedback("", "");
-      delete $("scene-caption").dataset.locked;
+      state.lastAnswer = null;
+      state.feedbackKey = null;
+      state.hintIndex = null;
       updateScene(false, false);
-      $("scene-caption").textContent = t().scene;
+      state.sceneResult = null;
+      delete $("scene-caption").dataset.locked;
       applyI18n();
       renderLists();
     }
@@ -670,6 +766,9 @@
         lines.push((ok ? "PASS" : "FAIL") + "  " + name + (ok ? "" : "  got=" + JSON.stringify(got) + " expected=" + JSON.stringify(expected)));
       }
       const savedLang = state.lang;
+      state.lang = "en";
+      eq("english yes -> bring", adviseUmbrella("yes"), "Bring an umbrella.");
+      eq("english no -> leave", adviseUmbrella("no"), "Leave the umbrella.");
       state.lang = "hans";
       eq("canonical yes -> bring", adviseUmbrella("yes"), "带上雨伞。");
       eq("canonical no -> leave", adviseUmbrella("no"), "把伞留在家里。");
@@ -691,6 +790,8 @@
       eq("swapped actions yes", runProgram(swapped, "yes").output, "把伞留在家里。");
       eq("empty program cannot run", runProgram([], "yes").ok, false);
       state.lang = savedLang;
+      applyI18n();
+      renderLists();
       const summary = (failed === 0 ? "ALL TESTS PASSED" : failed + " TEST(S) FAILED") + "  (" + lines.length + " checks)";
       const box = $("selftest-results");
       box.textContent = summary + "\n" + lines.join("\n");
@@ -700,13 +801,28 @@
       return failed === 0;
     }
 
-    $("btn-hans").addEventListener("click", function () { state.lang = "hans"; applyI18n(); renderLists(); });
-    $("btn-hant").addEventListener("click", function () { state.lang = "hant"; applyI18n(); renderLists(); });
+    function setLang(lang) {
+      state.lang = lang;
+      applyI18n();
+      renderLists();
+      showStoredFeedback();
+      if (state.lastAnswer) doRun(state.lastAnswer);
+    }
+    $("btn-en").addEventListener("click", function () { setLang("en"); });
+    $("btn-hans").addEventListener("click", function () { setLang("hans"); });
+    $("btn-hant").addEventListener("click", function () { setLang("hant"); });
     $("btn-check").addEventListener("click", doCheck);
     $("btn-hint").addEventListener("click", function () {
       const hints = t().hints;
-      if (state.hintsUsed >= hints.length) setFeedback("", t().noMoreHints);
-      else { setFeedback("", hints[state.hintsUsed]); state.hintsUsed += 1; }
+      state.feedbackKey = null;
+      if (state.hintsUsed >= hints.length) {
+        state.hintIndex = "done";
+        setFeedback("", t().noMoreHints);
+      } else {
+        state.hintIndex = state.hintsUsed;
+        setFeedback("", hints[state.hintsUsed]);
+        state.hintsUsed += 1;
+      }
     });
     $("btn-reset").addEventListener("click", function () { reset(); });
     $("btn-demo").addEventListener("click", function () { reset(DEMO_SHUFFLE); });

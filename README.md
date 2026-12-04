@@ -41,9 +41,11 @@ Then visit http://localhost:8000/parsons-umbrella.html
 No account and no paid API are needed. Optional URL flags:
 
 - `?demo=1` — fixed shuffle, useful when filming
-- `?selftest=1` — runs built-in checks and should report `ALL TESTS PASSED  (15 checks)`
+- `?selftest=1` — runs built-in checks and should report `ALL TESTS PASSED  (17 checks)`
 
-On the page: put unused distractors back on the left, press **Check**, predict the yes case, then run **下雨 yes** and **没下雨 no**. Switch **简体 / 繁體** if needed. **隐藏 distractor** and **提示 Hint** are scaffolding tools.
+The page opens in **English**. No language setting is required. Press **简体** for Simplified Chinese or **繁體** for Traditional Chinese. Press **English** to return.
+
+On the page: put unused distractors back on the left, press **Check**, predict the yes case, then run **Run: raining yes** and **Run: not raining no**. **Hide distractors** and **Hint** are scaffolding tools. In Chinese those controls are **隐藏 distractor** / **隱藏 distractor** and **提示 Hint**.
 
 ## How to print the Unplugged cards
 
