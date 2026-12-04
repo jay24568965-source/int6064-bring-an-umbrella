@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <title>下雨要不要带伞？CS Unplugged 卡片与情景板</title>
+  <style>
+    @page { size: A4 landscape; margin: 8mm; }
+    :root {
+      --if: #1d4e89;
+      --then: #1f7a4d;
+      --else: #c05621;
+      --cond: #5b21b6;
+      --bring: #0f766e;
+      --leave: #334155;
+      --paper: #f7f1e6;
+      --ink: #1a2332;
+      --sans: "Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans", "IBM Plex Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font-family: var(--sans); }
+    .page {
+      width: 281mm; min-height: 194mm; page-break-after: always; break-after: page;
+      padding: 4mm; position: relative;
+    }
+    .page:last-child { page-break-after: auto; }
+    h1, h2, h3 { margin: 0 0 6px; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 14pt; }
+    p, li { font-size: 11pt; line-height: 1.45; }
+    .guide { background: var(--paper); border-radius: 8px; padding: 8mm; height: 100%; }
+    .row { display: flex; gap: 6mm; height: 178mm; }
+    .card {
+      flex: 1; border: 3px solid #111; border-radius: 10px; position: relative;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 10mm 8mm; background: #fff;
+      /* dashed cut line around the card */
+      box-shadow: inset 0 0 0 0 #000;
+    }
+    .cut-hint {
+      position: absolute; top: 4mm; right: 5mm; font-size: 8pt; color: #666; letter-spacing: 0.04em;
+    }
+    .kw { font-size: 42pt; font-weight: 800; letter-spacing: 0.06em; line-height: 1; }
+    .zh { font-size: 28pt; font-weight: 700; margin-top: 6mm; }
+    .en { font-size: 16pt; margin-top: 3mm; opacity: 0.95; }
+    .role { position: absolute; top: 5mm; left: 6mm; font-size: 10pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .card.if { background: var(--if); color: #fff; border-style: solid; }
+    .card.then { background: var(--then); color: #fff; border-style: solid; border-radius: 24px; }
+    .card.else { background: var(--else); color: #fff; border-style: dashed; }
+    .card.cond { background: var(--cond); color: #fff; border-style: double; border-width: 8px; }
+    .card.bring { background: var(--bring); color: #fff; }
+    .card.leave { background: var(--leave); color: #fff; }
+    .icon { font-size: 28pt; margin-bottom: 3mm; }
+    .board-page { background: #fff; }
+    .board {
+      border: 4px solid var(--if); border-radius: 12px; padding: 6mm 7mm 5mm;
+      height: 178mm; background: #fffaf2; display: flex; flex-direction: column;
+    }
+    .board header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .slots { flex: 1; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+    .slot-row { display: grid; grid-template-columns: 42mm 1fr; gap: 5mm; }
+    .slot {
+      border: 2.5px dashed #7a7268; border-radius: 10px; background: #fff;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: #6b6258; font-size: 13pt; padding: 3mm;
+    }
+    .slot.kw-slot { font-weight: 800; letter-spacing: 0.08em; }
+    .slot.if { border-color: var(--if); color: var(--if); }
+    .slot.then { border-color: var(--then); color: var(--then); }
+    .slot.else { border-color: var(--else); color: var(--else); }
+    .slot.cond { border-color: var(--cond); color: var(--cond); }
+    .slot.act-then { border-color: var(--bring); color: var(--bring); }
+    .slot.act-else { border-color: var(--leave); color: var(--leave); }
+    .weather-row { display: flex; gap: 5mm; margin-top: 4mm; align-items: stretch; }
+    .token {
+      flex: 1; border: 2px solid #111; border-radius: 8px; text-align: center;
+      padding: 3mm; background: #fff; min-height: 22mm;
+    }
+    .token h3 { font-size: 12pt; margin: 0 0 2mm; }
+    .token p { margin: 0; font-size: 14pt; font-weight: 700; }
+    .key .filled { border-style: solid; color: #fff; font-weight: 800; }
+    .banner { background: #9b1c1c; color: #fff; display: inline-block; padding: 2mm 4mm; border-radius: 6px; font-weight: 800; letter-spacing: 0.05em; }
+    .tiny { font-size: 9pt; color: #555; }
+    table { border-collapse: collapse; width: 100%; margin-top: 3mm; }
+    th, td { border: 1px solid #ccc; padding: 3mm 4mm; text-align: left; vertical-align: top; font-size: 10.5pt; }
+    th { background: #eef3f8; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    @media screen {
+      body { background: #d8d2c8; padding: 12px; }
+      .page { background: #fff; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="guide">
+      <h1>下雨要不要带伞？　CS Unplugged 卡片</h1>
+      <p class="tiny">INT6064 Individual Teaching Module · SU JUNHUA 11750909 · 打印后沿虚线或卡片边缘剪开。彩色打印更易拍教学视频；黑白打印时请看边框形状：IF 直角实线、THEN 圆角、ELSE 虚线、condition 双线边框。</p>
+      <div class="cols">
+        <div>
+          <h2>这一套有什么</h2>
+          <ul>
+            <li>关键词卡 3 张：<strong>IF / THEN / ELSE</strong></li>
+            <li>条件卡 1 张：<strong>正在下雨</strong>（condition）</li>
+            <li>动作卡 2 张：<strong>带上雨伞</strong>、<strong>把伞留在家里</strong></li>
+            <li>1 张空白情景板，供学生摆放</li>
+            <li>1 张教师答案卡（不要发给学生）</li>
+          </ul>
+          <h2>课堂怎么用</h2>
+          <ol>
+            <li>先请学生预测：今天下雨，带不带伞？</li>
+            <li>两人一组，把卡片排到情景板上，组成 if / then / else。</li>
+            <li>请一组展示；若 THEN 与 ELSE 的动作放反，立刻对照生活经验纠正。</li>
+            <li>再打开 Parsons 页面，把同一套算法排成程序。</li>
+          </ol>
+        </div>
+        <div>
+          <h2>打印建议</h2>
+          <ul>
+            <li>A4 横向，彩印，尽量用较厚的纸，便于举到镜头前。</li>
+            <li>每组一套卡片 + 一张情景板。</li>
+            <li>可塑封，重复使用。</li>
+            <li>香港本地课堂如需繁体，对应写法见教师说明：帶上雨傘 / 把傘留在家裡。</li>
+          </ul>
+          <h2>拍摄提示</h2>
+          <p>卡片字大、对比强，适合 3 分钟教学视频特写。正确顺序是：IF + 正在下雨 → THEN + 带上雨伞 → ELSE + 把伞留在家里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="row">
+      <article class="card if">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Keyword</span>
+        <div class="kw">IF</div>
+        <div class="zh">如果</div>
+        <div class="en">If …</div>
+      </article>
+      <article class="card then">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Keyword</span>
+        <div class="kw">THEN</div>
+        <div class="zh">那么</div>
+        <div class="en">Then …</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="row">
+      <article class="card else">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Keyword</span>
+        <div class="kw">ELSE</div>
+        <div class="zh">否则</div>
+        <div class="en">Else …</div>
+      </article>
+      <article class="card cond">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Condition 条件</span>
+        <div class="icon">🌧️</div>
+        <div class="zh">正在下雨</div>
+        <div class="en">It is raining</div>
+        <div class="en">condition</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="row">
+      <article class="card bring">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Action 动作 · THEN</span>
+        <div class="icon">☔</div>
+        <div class="zh">带上雨伞</div>
+        <div class="en">Bring an umbrella</div>
+      </article>
+      <article class="card leave">
+        <span class="cut-hint">✂ 剪开</span>
+        <span class="role">Action 动作 · ELSE</span>
+        <div class="icon">🏠</div>
+        <div class="zh">把伞留在家里</div>
+        <div class="en">Leave the umbrella</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page board-page">
+    <div class="board">
+      <header>
+        <div>
+          <h1>情景板　Should I bring an umbrella?</h1>
+          <p>把卡片放到虚线框里，排出一个 if / then / else 决定。</p>
+        </div>
+        <p class="tiny">学生用　可复印</p>
+      </header>
+      <div class="slots">
+        <div class="slot-row">
+          <div class="slot kw-slot if">放 IF<br>如果</div>
+          <div class="slot cond">放 condition 条件卡<br>例如：正在下雨</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot kw-slot then">放 THEN<br>那么</div>
+          <div class="slot act-then">放 THEN 的动作<br>条件成立时做什么？</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot kw-slot else">放 ELSE<br>否则</div>
+          <div class="slot act-else">放 ELSE 的动作<br>条件不成立时做什么？</div>
+        </div>
+      </div>
+      <div class="weather-row">
+        <div class="token">
+          <h3>天气标记（可剪下）</h3>
+          <p>今天下雨　It is raining today</p>
+        </div>
+        <div class="token">
+          <h3>天气标记（可剪下）</h3>
+          <p>今天没下雨　It is not raining</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page board-page">
+    <div class="board key">
+      <header>
+        <div>
+          <span class="banner">TEACHER ONLY 教师答案</span>
+          <h1>正确摆法</h1>
+          <p>if 正在下雨，then 带上雨伞，else 把伞留在家里。</p>
+        </div>
+      </header>
+      <div class="slots">
+        <div class="slot-row">
+          <div class="slot kw-slot if filled" style="background:#1d4e89;">IF<br>如果</div>
+          <div class="slot cond filled" style="background:#5b21b6;">正在下雨<br>It is raining</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot kw-slot then filled" style="background:#1f7a4d;">THEN<br>那么</div>
+          <div class="slot act-then filled" style="background:#0f766e;">带上雨伞<br>Bring an umbrella</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot kw-slot else filled" style="background:#c05621;">ELSE<br>否则</div>
+          <div class="slot act-else filled" style="background:#334155;">把伞留在家里<br>Leave the umbrella</div>
+        </div>
+      </div>
+      <p>常见错误：把两张动作卡对调（下雨反而变成不带伞）；或把两张动作都放在 THEN 下面，漏掉 ELSE。纠正后再进入 Parsons 页面。</p>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下雨要不要带伞？ | Parsons: if / then / else</title>
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5c6b7a;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --line: #d7cfc2;
+      --if: #1d4e89;
+      --then: #1f7a4d;
+      --else: #c05621;
+      --cond: #5b21b6;
+      --action: #0f766e;
+      --leave: #334155;
+      --warn: #9b1c1c;
+      --ok: #166534;
+      --shadow: 0 8px 24px rgba(26, 35, 50, 0.08);
+      --mono: "Noto Sans Mono CJK SC", "Noto Sans Mono CJK TC", "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans", "IBM Plex Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: linear-gradient(180deg, #e8f1f8 0%, var(--paper) 280px);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header.app-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 24px 8px;
+    }
+    header h1 { margin: 0; font-size: 1.55rem; letter-spacing: 0.02em; }
+    header p.sub { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      font-family: var(--sans); font-size: 0.95rem; border-radius: 10px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 8px 12px; cursor: pointer;
+    }
+    button:hover, .btn:hover { border-color: #b9c0c8; background: #f8fafc; }
+    button.primary { background: var(--if); color: #fff; border-color: var(--if); }
+    button.primary:hover { filter: brightness(1.05); background: #1a4578; }
+    button.success { background: var(--then); color: #fff; border-color: var(--then); }
+    button.warning { background: var(--else); color: #fff; border-color: var(--else); }
+    button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-toggle button { border: 0; border-radius: 0; padding: 8px 10px; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--if); color: #fff; }
+    main { padding: 8px 24px 32px; display: grid; gap: 16px; }
+    .intro {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 18px; box-shadow: var(--shadow);
+    }
+    .intro strong { color: var(--if); }
+    .workspace {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+    .col {
+      background: var(--card); border: 1px dashed #c9c1b3; border-radius: 16px;
+      min-height: 340px; padding: 12px; box-shadow: var(--shadow);
+    }
+    .col h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .col.program { border-style: solid; border-color: var(--if); }
+    .stack { display: flex; flex-direction: column; gap: 8px; min-height: 260px; padding: 4px; }
+    .stack.drag-over { background: #eef5fb; border-radius: 12px; }
+    .block {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+      border-radius: 12px; padding: 10px 10px; color: #fff; cursor: grab;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.12); user-select: none; font-family: var(--mono);
+      font-size: 0.98rem; line-height: 1.35;
+    }
+    .block:active { cursor: grabbing; }
+    .block:focus { outline: 3px solid #f6c945; outline-offset: 2px; }
+    .block .tag { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+    .block .movers { display: flex; flex-direction: column; gap: 2px; }
+    .block .movers button, .block .icon-btn {
+      background: rgba(255,255,255,0.18); color: #fff; border: 0; border-radius: 6px;
+      padding: 2px 6px; font-size: 0.75rem; cursor: pointer;
+    }
+    .block.role-input { background: #334155; }
+    .block.role-if { background: var(--if); }
+    .block.role-then-action { background: var(--then); }
+    .block.role-else { background: var(--else); }
+    .block.role-else-action { background: var(--leave); }
+    .block.role-bare-print { background: #7c3d12; }
+    .block.indent .code { padding-left: 1.6em; border-left: 3px solid rgba(255,255,255,0.45); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .feedback {
+      min-height: 3em; margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+      background: #f3eee6; color: var(--ink);
+    }
+    .feedback.ok { background: #dcfce7; color: var(--ok); }
+    .feedback.bad { background: #fee2e2; color: var(--warn); }
+    .run-panel {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    @media (max-width: 900px) { .run-panel { grid-template-columns: 1fr; } }
+    .scene {
+      position: relative; height: 210px; border-radius: 16px; overflow: hidden;
+      background: #87ceeb; border: 1px solid var(--line);
+    }
+    .scene.rain { background: linear-gradient(180deg, #6b7c93, #9aa7b5); }
+    .scene.sun { background: linear-gradient(180deg, #7ec8e8, #fff3c4); }
+    .scene svg { width: 100%; height: 100%; display: block; }
+    .output {
+      font-family: var(--mono); background: #1a2332; color: #e8f0e8; border-radius: 12px;
+      padding: 12px; min-height: 4.5em; white-space: pre-wrap;
+    }
+    .predict { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+    .chip { border-radius: 999px; padding: 6px 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: #dbeafe; border-color: var(--if); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+    footer { padding: 8px 24px 24px; color: var(--muted); font-size: 0.85rem; }
+    #selftest-results { margin: 0 24px 24px; padding: 12px; border-radius: 12px; font-family: var(--mono); white-space: pre-wrap; display: none; }
+    #selftest-results.show { display: block; background: #111827; color: #f9fafb; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 id="title">下雨要不要带伞？</h1>
+      <p class="sub" id="subtitle">Parsons problem：把打乱的代码块排成 if / then / else</p>
+    </div>
+    <div class="tools">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="btn-hans" aria-pressed="true">简体</button>
+        <button type="button" id="btn-hant" aria-pressed="false">繁體</button>
+      </div>
+      <button type="button" id="btn-demo" title="Fixed shuffle for filming">演示用打乱</button>
+      <button type="button" id="btn-hide-d" title="Scaffolding: hide distractors">隐藏 distractor</button>
+      <button type="button" id="btn-reset">重置</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p id="intro-text"></p>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--if)"></i>IF</span>
+        <span><i class="swatch" style="background:var(--then)"></i>THEN</span>
+        <span><i class="swatch" style="background:var(--else)"></i>ELSE</span>
+        <span><i class="swatch" style="background:var(--leave)"></i>ELSE 动作</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="col" id="bank-col">
+        <h2 id="bank-title">左边：打乱的代码块</h2>
+        <div class="stack" id="bank" data-zone="bank"></div>
+      </div>
+      <div class="col program" id="program-col">
+        <h2 id="program-title">右边：你的程序</h2>
+        <div class="stack" id="program" data-zone="program"></div>
+        <div class="actions">
+          <button type="button" class="primary" id="btn-check">Check 检查</button>
+          <button type="button" id="btn-hint">提示 Hint</button>
+        </div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="run-panel">
+      <div>
+        <h2 id="run-title">先预测，再运行</h2>
+        <p id="predict-label">如果输入 yes，你觉得程序会输出什么？</p>
+        <div class="predict">
+          <button type="button" class="chip" id="pred-bring" aria-pressed="false">带上雨伞</button>
+          <button type="button" class="chip" id="pred-leave" aria-pressed="false">把伞留在家里</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="success" id="btn-yes">运行：下雨 yes</button>
+          <button type="button" class="warning" id="btn-no">运行：没下雨 no</button>
+        </div>
+        <pre class="output" id="output"></pre>
+      </div>
+      <div>
+        <div class="scene sun" id="scene" aria-hidden="true">
+          <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
+            <ellipse id="sun" cx="330" cy="48" rx="28" ry="28" fill="#f5c242"></ellipse>
+            <g id="raindrops" style="display:none">
+              <line x1="40" y1="20" x2="30" y2="50" stroke="#dbeafe" stroke-width="3"/>
+              <line x1="90" y1="10" x2="80" y2="48" stroke="#dbeafe" stroke-width="3"/>
+              <line x1="150" y1="18" x2="140" y2="52" stroke="#dbeafe" stroke-width="3"/>
+              <line x1="210" y1="8" x2="200" y2="46" stroke="#dbeafe" stroke-width="3"/>
+              <line x1="270" y1="16" x2="260" y2="50" stroke="#dbeafe" stroke-width="3"/>
+              <line x1="60" y1="40" x2="52" y2="70" stroke="#bfdbfe" stroke-width="2"/>
+              <line x1="180" y1="36" x2="172" y2="68" stroke="#bfdbfe" stroke-width="2"/>
+              <line x1="300" y1="30" x2="292" y2="62" stroke="#bfdbfe" stroke-width="2"/>
+            </g>
+            <rect x="0" y="150" width="400" height="60" fill="#8fbf6a"/>
+            <rect x="40" y="100" width="90" height="70" fill="#c4a574"/>
+            <polygon points="40,100 85,70 130,100" fill="#8b4a32"/>
+            <rect x="78" y="128" width="18" height="42" fill="#5b3318"/>
+            <g id="kid" transform="translate(200,108)">
+              <circle cx="24" cy="14" r="12" fill="#f1c27d"/>
+              <rect x="14" y="26" width="20" height="28" rx="6" fill="#1d4e89"/>
+              <rect x="12" y="52" width="8" height="22" fill="#1f2937"/>
+              <rect x="28" y="52" width="8" height="22" fill="#1f2937"/>
+            </g>
+            <g id="umbrella-hand" style="display:none" transform="translate(188,78)">
+              <path d="M8 28 Q40 0 72 28 Z" fill="#c05621"/>
+              <line x1="40" y1="28" x2="40" y2="58" stroke="#4b2e12" stroke-width="3"/>
+            </g>
+            <g id="umbrella-door" transform="translate(108,108)">
+              <path d="M0 22 Q16 2 32 22 Z" fill="#c05621"/>
+              <line x1="16" y1="22" x2="16" y2="42" stroke="#4b2e12" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+        <p class="legend" id="scene-caption">先运行程序，再看人物带不带伞。</p>
+      </div>
+    </section>
+  </main>
+
+  <pre id="selftest-results"></pre>
+  <footer id="footer">INT6064 Individual Teaching Module · SU JUNHUA 11750909 · 下雨要不要带伞</footer>
+
+  <script>
+  (function () {
+    const YES = new Set(["yes", "y", "是", "下雨"]);
+    const CORRECT = ["input", "if_yes", "then_bring", "else", "else_leave"];
+    const DISTRACTORS = ["if_no", "always_bring"];
+    const DEMO_SHUFFLE = ["if_no", "else_leave", "input", "always_bring", "then_bring", "else", "if_yes"];
+
+    const I18N = {
+      hans: {
+        title: "下雨要不要带伞？",
+        subtitle: "Parsons problem：把打乱的代码块排成 if / then / else",
+        intro: "先回忆 Unplugged 卡片：<strong>if</strong> 正在下雨，<strong>then</strong> 带上雨伞，<strong>else</strong> 把伞留在家里。把需要的块拖到右边（或点「加入」）。有两块是故意写错的 distractor，不要用。先预测，再点运行。",
+        bank: "左边：打乱的代码块",
+        program: "右边：你的程序",
+        check: "Check 检查",
+        hint: "提示 Hint",
+        reset: "重置",
+        demo: "演示用打乱",
+        hide: "隐藏 distractor",
+        show: "显示 distractor",
+        runTitle: "先预测，再运行",
+        predict: "如果输入 yes，你觉得程序会输出什么？",
+        predBring: "带上雨伞",
+        predLeave: "把伞留在家里",
+        runYes: "运行：下雨 yes",
+        runNo: "运行：没下雨 no",
+        scene: "先运行程序，再看人物带不带伞。",
+        add: "加入",
+        up: "上移",
+        down: "下移",
+        remove: "移回",
+        emptyCheck: "请先把代码块排到右边，再点 Check。",
+        correct: "正确！这个 if / then / else 和卡片上的算法一样。接下来分别运行 yes 和 no，做 evaluation。",
+        usedIfNo: "你用了 distractor：if raining == \"no\": 会把逻辑说反。请把它移回去，改用 if raining == \"yes\":。",
+        usedAlways: "你用了 distractor：没有缩进的 print 会一直执行，不是 THEN 或 ELSE 里的动作。请把它移回去。",
+        needInputFirst: "先把提问的那一块放在最上面。",
+        needIfYes: "提问后面应该是 if raining == \"yes\":，不要漏掉 condition。",
+        needThen: "if 下面应放缩进的 THEN 动作：print(\"带上雨伞。\")。",
+        needElse: "THEN 动作后面要接 else:。",
+        needElseAction: "else 下面应放缩进的 ELSE 动作：print(\"把伞留在家里。\")。",
+        extra: "多了不该出现的块，或顺序还不对。再对照卡片：IF → THEN 动作 → ELSE → ELSE 动作。",
+        swapped: "THEN 和 ELSE 的动作好像放反了。下雨时应该带伞，不是把伞留下。",
+        hints: [
+          "先把提问那一块放到最上面。",
+          "用 if raining == \"yes\":，不要用 if raining == \"no\":。",
+          "if 下面缩进的是「带上雨伞」，然后是 else，再缩进「把伞留在家里」。Distractor 留在左边。"
+        ],
+        noMoreHints: "提示已经用完。再对照 Unplugged 情景板看一遍顺序。",
+        outputPrefix: "输出：",
+        runEmpty: "请先排出程序，再运行。",
+        runNoIf: "还没有 if，程序不知道该怎么决定。",
+        elseFirst: "else 不能单独出现，要先有 if。",
+        bring: "带上雨伞。",
+        leave: "把伞留在家里。",
+        always: "今天一定要带伞。",
+        sceneBring: "下雨：人物带上了雨伞。",
+        sceneLeave: "没下雨：雨伞留在家门口。",
+        predRight: "预测正确。",
+        predWrong: "预测和输出不一样，再看 THEN / ELSE 的位置。",
+        codes: {
+          input: 'raining = input("现在下雨吗？(yes/no): ")',
+          if_yes: 'if raining == "yes":',
+          then_bring: 'print("带上雨伞。")',
+          else: "else:",
+          else_leave: 'print("把伞留在家里。")',
+          if_no: 'if raining == "no":',
+          always_bring: 'print("今天一定要带伞。")'
+        }
+      },
+      hant: {
+        title: "下雨要不要帶傘？",
+        subtitle: "Parsons problem：把打亂的程式塊排成 if / then / else",
+        intro: "先回想 Unplugged 卡片：<strong>if</strong> 正在下雨，<strong>then</strong> 帶上雨傘，<strong>else</strong> 把傘留在家裡。把需要的塊拖到右邊（或點「加入」）。有兩塊是故意寫錯的 distractor，不要用。先預測，再點執行。",
+        bank: "左邊：打亂的程式塊",
+        program: "右邊：你的程式",
+        check: "Check 檢查",
+        hint: "提示 Hint",
+        reset: "重置",
+        demo: "示範用打亂",
+        hide: "隱藏 distractor",
+        show: "顯示 distractor",
+        runTitle: "先預測，再執行",
+        predict: "如果輸入 yes，你覺得程式會輸出什麼？",
+        predBring: "帶上雨傘",
+        predLeave: "把傘留在家裡",
+        runYes: "執行：下雨 yes",
+        runNo: "執行：沒下雨 no",
+        scene: "先執行程式，再看人物帶不帶傘。",
+        add: "加入",
+        up: "上移",
+        down: "下移",
+        remove: "移回",
+        emptyCheck: "請先把程式塊排到右邊，再點 Check。",
+        correct: "正確！這個 if / then / else 和卡片上的演算法一樣。接下來分別執行 yes 和 no，做 evaluation。",
+        usedIfNo: "你用了 distractor：if raining == \"no\": 會把邏輯說反。請把它移回去，改用 if raining == \"yes\":。",
+        usedAlways: "你用了 distractor：沒有縮排的 print 會一直執行，不是 THEN 或 ELSE 裡的動作。請把它移回去。",
+        needInputFirst: "先把提問的那一塊放在最上面。",
+        needIfYes: "提問後面應該是 if raining == \"yes\":，不要漏掉 condition。",
+        needThen: "if 下面應放縮排的 THEN 動作：print(\"帶上雨傘。\")。",
+        needElse: "THEN 動作後面要接 else:。",
+        needElseAction: "else 下面應放縮排的 ELSE 動作：print(\"把傘留在家裡。\")。",
+        extra: "多了不該出現的塊，或順序還不對。再對照卡片：IF → THEN 動作 → ELSE → ELSE 動作。",
+        swapped: "THEN 和 ELSE 的動作好像放反了。下雨時應該帶傘，不是把傘留下。",
+        hints: [
+          "先把提問那一塊放到最上面。",
+          "用 if raining == \"yes\":，不要用 if raining == \"no\":。",
+          "if 下面縮排的是「帶上雨傘」，然後是 else，再縮排「把傘留在家裡」。Distractor 留在左邊。"
+        ],
+        noMoreHints: "提示已經用完。再對照 Unplugged 情景板看一遍順序。",
+        outputPrefix: "輸出：",
+        runEmpty: "請先排出程式，再執行。",
+        runNoIf: "還沒有 if，程式不知道該怎麼決定。",
+        elseFirst: "else 不能單獨出現，要先有 if。",
+        bring: "帶上雨傘。",
+        leave: "把傘留在家裡。",
+        always: "今天一定要帶傘。",
+        sceneBring: "下雨：人物帶上了雨傘。",
+        sceneLeave: "沒下雨：雨傘留在家門口。",
+        predRight: "預測正確。",
+        predWrong: "預測和輸出不一樣，再看 THEN / ELSE 的位置。",
+        codes: {
+          input: 'raining = input("現在下雨嗎？(yes/no): ")',
+          if_yes: 'if raining == "yes":',
+          then_bring: 'print("帶上雨傘。")',
+          else: "else:",
+          else_leave: 'print("把傘留在家裡。")',
+          if_no: 'if raining == "no":',
+          always_bring: 'print("今天一定要帶傘。")'
+        }
+      }
+    };
+
+    const BLOCKS = {
+      input:        { id: "input", role: "input", indent: false },
+      if_yes:       { id: "if_yes", role: "if", indent: false },
+      then_bring:   { id: "then_bring", role: "then-action", indent: true },
+      else:         { id: "else", role: "else", indent: false },
+      else_leave:   { id: "else_leave", role: "else-action", indent: true },
+      if_no:        { id: "if_no", role: "if", indent: false, distractor: true },
+      always_bring: { id: "always_bring", role: "bare-print", indent: false, distractor: true }
+    };
+
+    const state = {
+      lang: "hans",
+      bank: DEMO_SHUFFLE.slice(),
+      program: [],
+      hintsUsed: 0,
+      hideDistractors: false,
+      predictYes: null,
+      dragId: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const t = () => I18N[state.lang];
+
+    function isYes(answer) {
+      return YES.has(String(answer).trim().toLowerCase());
+    }
+
+    function adviseUmbrella(answer) {
+      return isYes(answer) ? t().bring : t().leave;
+    }
+
+    function actionText(id) {
+      if (id === "then_bring") return t().bring;
+      if (id === "else_leave") return t().leave;
+      if (id === "always_bring") return t().always;
+      return null;
+    }
+
+    function checkOrder(ids) {
+      if (!ids.length) return { ok: false, key: "emptyCheck" };
+      if (ids.includes("if_no")) return { ok: false, key: "usedIfNo" };
+      if (ids.includes("always_bring")) return { ok: false, key: "usedAlways" };
+      if (ids[0] !== "input") return { ok: false, key: "needInputFirst" };
+      if (ids[1] !== "if_yes") return { ok: false, key: "needIfYes" };
+      if (ids[2] === "else_leave" && ids.includes("then_bring")) return { ok: false, key: "swapped" };
+      if (ids[2] !== "then_bring") return { ok: false, key: "needThen" };
+      if (ids[3] !== "else") return { ok: false, key: "needElse" };
+      if (ids[4] !== "else_leave") return { ok: false, key: "needElseAction" };
+      if (ids.length !== CORRECT.length || ids.join() !== CORRECT.join()) {
+        return { ok: false, key: "extra" };
+      }
+      return { ok: true, key: "correct" };
+    }
+
+    function runProgram(ids, rawAnswer) {
+      if (!ids.length) return { ok: false, errorKey: "runEmpty" };
+      const yes = isYes(rawAnswer);
+      const out = [];
+      let i = 0;
+      let sawIf = false;
+      while (i < ids.length) {
+        const id = ids[i];
+        if (id === "input") { i += 1; continue; }
+        if (id === "always_bring") { out.push(t().always); i += 1; continue; }
+        if (id === "if_yes" || id === "if_no") {
+          sawIf = true;
+          const cond = (id === "if_yes") ? yes : !yes;
+          i += 1;
+          const thenBody = [];
+          while (i < ids.length && actionText(ids[i]) !== null) {
+            thenBody.push(actionText(ids[i]));
+            i += 1;
+          }
+          const elseBody = [];
+          if (i < ids.length && ids[i] === "else") {
+            i += 1;
+            while (i < ids.length && actionText(ids[i]) !== null) {
+              elseBody.push(actionText(ids[i]));
+              i += 1;
+            }
+          }
+          out.push.apply(out, cond ? thenBody : elseBody);
+          continue;
+        }
+        if (id === "else") return { ok: false, errorKey: "elseFirst" };
+        if (actionText(id)) { out.push(actionText(id)); i += 1; continue; }
+        i += 1;
+      }
+      if (!sawIf && !ids.includes("always_bring")) return { ok: false, errorKey: "runNoIf" };
+      return { ok: true, output: out.join("\n") };
+    }
+
+    function visibleBank() {
+      return state.bank.filter(function (id) {
+        return !(state.hideDistractors && DISTRACTORS.includes(id));
+      });
+    }
+
+    function applyI18n() {
+      const x = t();
+      $("title").textContent = x.title;
+      $("subtitle").textContent = x.subtitle;
+      $("intro-text").innerHTML = x.intro;
+      $("bank-title").textContent = x.bank;
+      $("program-title").textContent = x.program;
+      $("btn-check").textContent = x.check;
+      $("btn-hint").textContent = x.hint;
+      $("btn-reset").textContent = x.reset;
+      $("btn-demo").textContent = x.demo;
+      $("btn-hide-d").textContent = state.hideDistractors ? x.show : x.hide;
+      $("run-title").textContent = x.runTitle;
+      $("predict-label").textContent = x.predict;
+      $("pred-bring").textContent = x.predBring;
+      $("pred-leave").textContent = x.predLeave;
+      $("btn-yes").textContent = x.runYes;
+      $("btn-no").textContent = x.runNo;
+      if (!$("scene-caption").dataset.locked) $("scene-caption").textContent = x.scene;
+      document.documentElement.lang = state.lang === "hans" ? "zh-Hans" : "zh-Hant";
+      $("btn-hans").setAttribute("aria-pressed", state.lang === "hans" ? "true" : "false");
+      $("btn-hant").setAttribute("aria-pressed", state.lang === "hant" ? "true" : "false");
+    }
+
+    function blockEl(id, zone) {
+      const meta = BLOCKS[id];
+      const el = document.createElement("div");
+      el.className = "block role-" + meta.role + (meta.indent ? " indent" : "");
+      el.draggable = true;
+      el.tabIndex = 0;
+      el.dataset.id = id;
+      el.setAttribute("role", "listitem");
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = meta.distractor ? "" : (meta.role === "if" ? "IF" : meta.role === "else" ? "ELSE" : meta.role === "then-action" ? "THEN" : meta.role === "else-action" ? "ELSE" : "INPUT");
+      if (meta.distractor) tag.textContent = " ";
+      const code = document.createElement("span");
+      code.className = "code";
+      code.textContent = (meta.indent ? "    " : "") + t().codes[id];
+      const movers = document.createElement("div");
+      movers.className = "movers";
+      if (zone === "bank") {
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "icon-btn";
+        add.textContent = t().add;
+        add.addEventListener("click", function (ev) { ev.stopPropagation(); moveToProgram(id); });
+        movers.appendChild(add);
+      } else {
+        const up = document.createElement("button");
+        up.type = "button"; up.textContent = "▲"; up.title = t().up;
+        up.addEventListener("click", function (ev) { ev.stopPropagation(); moveInProgram(id, -1); });
+        const down = document.createElement("button");
+        down.type = "button"; down.textContent = "▼"; down.title = t().down;
+        down.addEventListener("click", function (ev) { ev.stopPropagation(); moveInProgram(id, 1); });
+        const rm = document.createElement("button");
+        rm.type = "button"; rm.textContent = "×"; rm.title = t().remove;
+        rm.addEventListener("click", function (ev) { ev.stopPropagation(); moveToBank(id); });
+        movers.appendChild(up); movers.appendChild(down); movers.appendChild(rm);
+      }
+      el.appendChild(tag); el.appendChild(code); el.appendChild(movers);
+      el.addEventListener("dragstart", function (ev) {
+        state.dragId = id;
+        ev.dataTransfer.setData("text/plain", id);
+        ev.dataTransfer.effectAllowed = "move";
+      });
+      el.addEventListener("dragend", function () { state.dragId = null; });
+      return el;
+    }
+
+    function renderLists() {
+      const bank = $("bank");
+      const program = $("program");
+      bank.innerHTML = "";
+      program.innerHTML = "";
+      visibleBank().forEach(function (id) { bank.appendChild(blockEl(id, "bank")); });
+      state.program.forEach(function (id) { program.appendChild(blockEl(id, "program")); });
+    }
+
+    function moveToProgram(id) {
+      const i = state.bank.indexOf(id);
+      if (i >= 0) state.bank.splice(i, 1);
+      if (state.program.indexOf(id) < 0) state.program.push(id);
+      renderLists();
+    }
+    function moveToBank(id) {
+      const i = state.program.indexOf(id);
+      if (i >= 0) state.program.splice(i, 1);
+      if (state.bank.indexOf(id) < 0) state.bank.push(id);
+      renderLists();
+    }
+    function moveInProgram(id, dir) {
+      const i = state.program.indexOf(id);
+      const j = i + dir;
+      if (i < 0 || j < 0 || j >= state.program.length) return;
+      const tmp = state.program[i];
+      state.program[i] = state.program[j];
+      state.program[j] = tmp;
+      renderLists();
+    }
+
+    function setupDrop(el, zone) {
+      el.addEventListener("dragover", function (ev) {
+        ev.preventDefault();
+        el.classList.add("drag-over");
+      });
+      el.addEventListener("dragleave", function () { el.classList.remove("drag-over"); });
+      el.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        el.classList.remove("drag-over");
+        const id = ev.dataTransfer.getData("text/plain") || state.dragId;
+        if (!id) return;
+        const target = ev.target.closest(".block");
+        if (zone === "program") {
+          const i = state.bank.indexOf(id);
+          if (i >= 0) state.bank.splice(i, 1);
+          const cur = state.program.indexOf(id);
+          if (cur >= 0) state.program.splice(cur, 1);
+          if (target && target.dataset.id && target.dataset.id !== id) {
+            const at = state.program.indexOf(target.dataset.id);
+            state.program.splice(at, 0, id);
+          } else {
+            state.program.push(id);
+          }
+        } else {
+          moveToBank(id);
+          return;
+        }
+        renderLists();
+      });
+    }
+
+    function setFeedback(kind, text) {
+      const box = $("feedback");
+      box.className = "feedback" + (kind ? " " + kind : "");
+      box.textContent = text;
+    }
+
+    function doCheck() {
+      const result = checkOrder(state.program);
+      setFeedback(result.ok ? "ok" : "bad", t()[result.key]);
+      return result;
+    }
+
+    function updateScene(raining, brought) {
+      const scene = $("scene");
+      const rain = $("raindrops");
+      const sun = $("sun");
+      const hand = $("umbrella-hand");
+      const door = $("umbrella-door");
+      scene.classList.toggle("rain", raining);
+      scene.classList.toggle("sun", !raining);
+      rain.style.display = raining ? "block" : "none";
+      sun.style.display = raining ? "none" : "block";
+      hand.style.display = brought ? "block" : "none";
+      door.style.display = brought ? "none" : "block";
+      $("scene-caption").dataset.locked = "1";
+      $("scene-caption").textContent = brought ? t().sceneBring : t().sceneLeave;
+    }
+
+    function doRun(answer) {
+      const result = runProgram(state.program, answer);
+      const out = $("output");
+      if (!result.ok) {
+        out.textContent = t()[result.errorKey];
+        return result;
+      }
+      let msg = t().outputPrefix + "\n" + result.output;
+      if (answer === "yes" && state.predictYes !== null) {
+        const expectedBring = result.output.indexOf(t().bring.replace("。", "")) >= 0 || result.output.indexOf(t().bring) >= 0;
+        const predictedBring = state.predictYes === true;
+        msg += "\n" + (expectedBring === predictedBring ? t().predRight : t().predWrong);
+      }
+      out.textContent = msg;
+      const raining = isYes(answer);
+      const brought = result.output.indexOf("带上雨伞") >= 0 || result.output.indexOf("帶上雨傘") >= 0;
+      updateScene(raining, brought);
+      return result;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function reset(order) {
+      state.program = [];
+      state.bank = (order || shuffle(Object.keys(BLOCKS))).slice();
+      state.hintsUsed = 0;
+      state.predictYes = null;
+      $("pred-bring").setAttribute("aria-pressed", "false");
+      $("pred-leave").setAttribute("aria-pressed", "false");
+      $("output").textContent = "";
+      setFeedback("", "");
+      delete $("scene-caption").dataset.locked;
+      updateScene(false, false);
+      $("scene-caption").textContent = t().scene;
+      applyI18n();
+      renderLists();
+    }
+
+    function runSelfTests() {
+      const lines = [];
+      let failed = 0;
+      function eq(name, got, expected) {
+        const ok = got === expected;
+        if (!ok) failed += 1;
+        lines.push((ok ? "PASS" : "FAIL") + "  " + name + (ok ? "" : "  got=" + JSON.stringify(got) + " expected=" + JSON.stringify(expected)));
+      }
+      const savedLang = state.lang;
+      state.lang = "hans";
+      eq("canonical yes -> bring", adviseUmbrella("yes"), "带上雨伞。");
+      eq("canonical no -> leave", adviseUmbrella("no"), "把伞留在家里。");
+      eq("canonical YES -> bring", adviseUmbrella("YES"), "带上雨伞。");
+      eq("canonical 是 -> bring", adviseUmbrella("是"), "带上雨伞。");
+      eq("empty treated as leave", adviseUmbrella(""), "把伞留在家里。");
+      eq("correct Parsons order", checkOrder(CORRECT).ok, true);
+      eq("distractor if_no is not a solution", checkOrder(["input", "if_no", "then_bring", "else", "else_leave"]).ok, false);
+      eq("distractor alone is not a solution", checkOrder(["always_bring"]).ok, false);
+      eq("swapped THEN/ELSE fails check", checkOrder(["input", "if_yes", "else_leave", "else", "then_bring"]).ok, false);
+      const goodYes = runProgram(CORRECT, "yes");
+      const goodNo = runProgram(CORRECT, "no");
+      eq("run correct yes", goodYes.ok && goodYes.output, "带上雨伞。");
+      eq("run correct no", goodNo.ok && goodNo.output, "把伞留在家里。");
+      const inverted = ["input", "if_no", "then_bring", "else", "else_leave"];
+      eq("wrong if inverts yes", runProgram(inverted, "yes").output, "把伞留在家里。");
+      eq("wrong if inverts no", runProgram(inverted, "no").output, "带上雨伞。");
+      const swapped = ["input", "if_yes", "else_leave", "else", "then_bring"];
+      eq("swapped actions yes", runProgram(swapped, "yes").output, "把伞留在家里。");
+      eq("empty program cannot run", runProgram([], "yes").ok, false);
+      state.lang = savedLang;
+      const summary = (failed === 0 ? "ALL TESTS PASSED" : failed + " TEST(S) FAILED") + "  (" + lines.length + " checks)";
+      const box = $("selftest-results");
+      box.textContent = summary + "\n" + lines.join("\n");
+      box.classList.add("show");
+      document.title = summary;
+      document.documentElement.dataset.selftest = failed === 0 ? "PASS" : "FAIL";
+      return failed === 0;
+    }
+
+    $("btn-hans").addEventListener("click", function () { state.lang = "hans"; applyI18n(); renderLists(); });
+    $("btn-hant").addEventListener("click", function () { state.lang = "hant"; applyI18n(); renderLists(); });
+    $("btn-check").addEventListener("click", doCheck);
+    $("btn-hint").addEventListener("click", function () {
+      const hints = t().hints;
+      if (state.hintsUsed >= hints.length) setFeedback("", t().noMoreHints);
+      else { setFeedback("", hints[state.hintsUsed]); state.hintsUsed += 1; }
+    });
+    $("btn-reset").addEventListener("click", function () { reset(); });
+    $("btn-demo").addEventListener("click", function () { reset(DEMO_SHUFFLE); });
+    $("btn-hide-d").addEventListener("click", function () {
+      state.hideDistractors = !state.hideDistractors;
+      if (state.hideDistractors) {
+        DISTRACTORS.forEach(function (id) {
+          if (state.program.indexOf(id) >= 0) moveToBank(id);
+        });
+      }
+      applyI18n();
+      renderLists();
+    });
+    $("btn-yes").addEventListener("click", function () { doRun("yes"); });
+    $("btn-no").addEventListener("click", function () { doRun("no"); });
+    $("pred-bring").addEventListener("click", function () {
+      state.predictYes = true;
+      $("pred-bring").setAttribute("aria-pressed", "true");
+      $("pred-leave").setAttribute("aria-pressed", "false");
+    });
+    $("pred-leave").addEventListener("click", function () {
+      state.predictYes = false;
+      $("pred-bring").setAttribute("aria-pressed", "false");
+      $("pred-leave").setAttribute("aria-pressed", "true");
+    });
+
+    setupDrop($("bank"), "bank");
+    setupDrop($("program"), "program");
+
+    window.UmbrellaParsons = {
+      CORRECT: CORRECT,
+      checkOrder: checkOrder,
+      runProgram: runProgram,
+      adviseUmbrella: adviseUmbrella,
+      isYes: isYes,
+      runSelfTests: runSelfTests,
+      getState: function () { return state; }
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("demo") === "1") reset(DEMO_SHUFFLE);
+    else reset();
+    if (params.get("selftest") === "1") runSelfTests();
+  })();
+  </script>
+</body>
+</html>
