@@ -56,7 +56,7 @@ class ParsonsPageTests(unittest.TestCase):
         parser.feed(self.text)
         self.assertEqual(parser.errors, [])
         self.assertEqual(parser.stack, [])
-        for needed in ("btn-check", "btn-yes", "btn-no", "bank", "program", "selftest-results"):
+        for needed in ("btn-check", "btn-yes", "btn-no", "btn-en", "btn-hans", "btn-hant", "bank", "program", "selftest-results"):
             self.assertIn(needed, parser.ids, msg=needed)
 
     def test_contains_if_else_and_both_outputs(self):
@@ -66,6 +66,18 @@ class ParsonsPageTests(unittest.TestCase):
         self.assertIn("把伞留在家里", self.text)
         self.assertIn('if raining == "no":', self.text)  # distractor
         self.assertIn("今天一定要带伞", self.text)  # distractor
+        self.assertIn("Bring an umbrella.", self.text)
+        self.assertIn("Leave the umbrella.", self.text)
+
+    def test_english_is_the_default_and_chinese_stays_available(self):
+        self.assertIn('<html lang="en"', self.text)
+        self.assertIn('lang: "en"', self.text)
+        self.assertIn('id="btn-en" aria-pressed="true"', self.text)
+        self.assertIn('id="btn-hans" aria-pressed="false"', self.text)
+        self.assertIn('id="btn-hant" aria-pressed="false"', self.text)
+        self.assertRegex(self.text, r'<h1 id="title">Should I Bring an Umbrella\?</h1>')
+        self.assertIn("帶上雨傘", self.text)
+        self.assertIn("把傘留在家裡", self.text)
 
     def test_self_contained_no_paid_apis(self):
         self.assertNotIn("fetch(", self.text)
