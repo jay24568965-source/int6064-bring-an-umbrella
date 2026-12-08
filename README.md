@@ -8,7 +8,7 @@ Shareable codebase: https://github.com/jay24568965-source/int6064-bring-an-umbre
 
 A short classroom module that teaches **if / then / else** through an everyday decision: if it is raining, bring an umbrella; else leave it at home. Students first use **CS Unplugged** cards, then a **Parsons problem** with a runnable program. The target group is upper primary (P5–P6) or Secondary 1. This is an everyday weather decision. It is separate from any water-rocket, flight, or palindrome lesson.
 
-The 3-minute teaching video is a key segment of a normal lesson, not a full 40-minute class. The PowerPoint slide deck is submitted separately and is not stored in this repository.
+The 3-minute teaching video is a key segment of a normal lesson, not a full 40-minute class.
 
 ## What is in this repository
 
@@ -24,6 +24,7 @@ The 3-minute teaching video is a key segment of a normal lesson, not a full 40-m
 | `docs/short-descriptive-paragraph.md` | English paragraph, **213 words** |
 | `docs/ai-use-appendix.md` | Short, honest AI-use note (not part of the 213 words) |
 | `docs/INT6064_Individual_Pedagogical_Artifact_SU_JUNHUA.md` | Official example structure (Title / Artifact / Teacher Notes / Paragraph). A Word copy is the `.docx` beside it |
+| `slides/INT6064_Individual_Teaching_Module_SU_JUNHUA.pptx` | Presentation slides for the individual teaching module (not the coding artifact) |
 
 ## How to open the Parsons page
 
