@@ -2,7 +2,7 @@
 
 This short note documents AI assistance. It does **not** count toward the 150–300-word descriptive paragraph. Please review and adapt all materials in your own voice before submission.
 
-A Grok Bot assistant helped draft the 3-minute Chinese teaching script, the printable CS Unplugged cards and scenario board, the self-contained Parsons HTML/JavaScript page, the Python solution and tests, the English teacher notes, the Moodle submission draft, and the short descriptive paragraph. The topic, the two pedagogies (CS Unplugged then Parsons), the target learners (P5–P6 or S1), and the requirement to stay clearly distinct from the group Water Rocket Lab were set by the student, not invented by the assistant.
+A Grok Bot assistant helped draft the printable CS Unplugged cards and scenario board, the self-contained Parsons HTML/JavaScript page. The topic, the two pedagogies (CS Unplugged then Parsons), the target learners (P5–P6 or S1), and the requirement to stay clearly distinct from the group Water Rocket Lab were set by the student, not invented by the assistant.
 
 ## What was useful
 

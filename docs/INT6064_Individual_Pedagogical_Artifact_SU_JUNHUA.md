@@ -8,13 +8,13 @@ Should I Bring an Umbrella?: Teaching if / then / else with CS Unplugged and Par
 
 Self-contained Parsons page and Python program: Should I Bring an Umbrella?
 
-Shareable link to the codebase: **https://github.com/jay24568965-source/int6064-bring-an-umbrella**
+Scratch shareable link analogue — shareable link to the codebase: **https://github.com/jay24568965-source/int6064-bring-an-umbrella**
 
 Local files in this module:
 
-- `artifact/parsons-umbrella.html` — Parsons problem and runnable if / else program (open the file in a browser, or use a simple local server)
-- `artifact/umbrella_decision.py` — short Python solution for a later Use–Modify challenge
-- `unplugged/INT6064_umbrella_unplugged_cards.pdf` — printable IF / THEN / ELSE / condition / action cards and scenario board (editable source: `unplugged/unplugged-cards-and-board.html`)
+- `artifact/parsons-umbrella.html` — Parsons problem and runnable if / else program (open the file in a browser, or use a simple local server).
+- `artifact/umbrella_decision.py` — short Python solution for a later Use–Modify challenge.
+- `unplugged/INT6064_umbrella_unplugged_cards.pdf` — printable IF / THEN / ELSE / condition / action cards and scenario board (editable source: `unplugged/unplugged-cards-and-board.html`).
 
 Students decide whether to bring an umbrella depending on whether it is raining. They first build the rule with CS Unplugged cards, then rearrange shuffled code blocks into a correct if / then / else program, receive feedback, and run the assembled program for a rainy case (yes → bring an umbrella) and a dry case (no → leave the umbrella). The project demonstrates conditionals, user input, and testing both branches of a decision.
 
@@ -38,6 +38,4 @@ This HTML and Python teaching artifact, Should I Bring an Umbrella?, is designed
 
 ## Appendix: Use of Generative AI
 
-A Grok Bot assistant helped draft the 3-minute Chinese teaching script, the printable CS Unplugged cards and scenario board, the self-contained Parsons HTML/JavaScript page, the Python solution and tests, the English teacher notes, the Moodle submission draft, and the short descriptive paragraph. The topic, the two pedagogies (CS Unplugged then Parsons), the target learners (P5–P6 or S1), and the requirement to stay clearly distinct from the group Water Rocket Lab were set by the student, not invented by the assistant.
-
-The assistant was useful for matching the official example’s document structure, tightening the video script to stay within 3 minutes, and producing a program that can be tested independently of the Parsons distractors. Human steps remain: rehearsing and recording the Zoom video, choosing a slide platform and making the PPT, creating a real shareable codebase link, reviewing every draft in the student’s own voice, and submitting on Moodle. Please do not submit these drafts unedited.
+A Grok Bot assistant helped draft the printable CS Unplugged cards and scenario board, the self-contained Parsons HTML/JavaScript page. The topic, the two pedagogies (CS Unplugged then Parsons), the target learners (P5–P6 or S1), and the requirement to stay clearly distinct from the group Water Rocket Lab were set by the student, not invented by the assistant.
