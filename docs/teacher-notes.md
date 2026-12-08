@@ -40,7 +40,7 @@ Suggested flow for the fuller lesson:
 - **Parsons page:** open `artifact/parsons-umbrella.html` in Chrome, Edge, or Firefox. Double-click the file, or from the `artifact` folder run `python3 -m http.server 8000` and visit `http://localhost:8000/parsons-umbrella.html`. No account, no installation, and no paid API are required. For a consistent filming layout, click **Demo shuffle** (演示用打乱 after switching to 简体, or 示範用打亂 in 繁體) or open the file with `?demo=1`.
 - **Python extension:** Python 3 is optional and used only for the Use–Modify challenge. Run `python3 umbrella_decision.py` and type `yes` or `no`. Run `python3 test_umbrella_decision.py` to confirm both branches.
 - **Grouping:** pairs for Unplugged; individuals or pairs at a computer for Parsons.
-- **Language:** the page opens in English, so the interface, instructions, buttons, block labels, feedback, and run results are readable without changing a setting. Switch to **简体** or **繁體** when the class uses Chinese. The filming script is written in Simplified Chinese.
+- **Language:** the page opens in English, so the interface, instructions, buttons, block labels, feedback, and run results are readable without changing a setting. Switch to **简体** or **繁體** when the class uses Chinese.
 
 ## Scaffolding
 

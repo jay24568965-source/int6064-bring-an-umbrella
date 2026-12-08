@@ -20,7 +20,6 @@ The 3-minute teaching video is a key segment of a normal lesson, not a full 40-m
 | `artifact/test_parsons_page.py` | Structural checks for the Parsons page |
 | `unplugged/INT6064_umbrella_unplugged_cards.pdf` | Printable cards and scenario board (6 A4 landscape pages) |
 | `unplugged/unplugged-cards-and-board.html` | Editable print source for the PDF |
-| `video-script/INT6064_umbrella_3min_video_script_zh.md` | Filming script only (Chinese, with timestamps). Not a program to run |
 | `docs/teacher-notes.md` | Deployment, scaffolding, differentiation, common issues |
 | `docs/short-descriptive-paragraph.md` | English paragraph, **213 words** |
 | `docs/ai-use-appendix.md` | Short, honest AI-use note (not part of the 213 words) |
@@ -76,7 +75,3 @@ python3 test_parsons_page.py
 ```
 
 A commented Modify challenge at the bottom of `umbrella_decision.py` invites students to add a second condition (for example, if it is hot, wear a hat).
-
-## Filming script
-
-`video-script/INT6064_umbrella_3min_video_script_zh.md` is the word-for-word Chinese script for recording the 3-minute teaching video. It is a filming script. A lecturer cloning this repository does not need to run it. The script’s own timing estimate is about **2 minutes 55 seconds** including short demo pauses (spoken time about **2 minutes 26 seconds**), and the recording must stay within 3:00. Both Unplugged and Parsons must be visible on camera. Classroom flow for a full lesson is in `docs/teacher-notes.md`.
