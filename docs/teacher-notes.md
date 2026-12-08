@@ -4,7 +4,7 @@
 
 Upper primary pupils (P5–P6) or Secondary 1 students in a Hong Kong (or similar) classroom. The module uses an everyday weather decision, not secondary physics. It is designed to be clearly different from a water-rocket or flight-simulation sequence.
 
-Learners are assumed to be new to, or only slightly familiar with, if / then / else. They do not need prior Python syntax. The printable cards use Chinese scenario labels; code keywords stay in English. The Parsons page opens in English. Students can switch it to Simplified Chinese (简体) or Traditional Chinese (繁體).
+Learners are assumed to be new to, or only slightly familiar with, if / then / else. They do not need prior Python syntax. The default printable card set is English. The Parsons page opens in English. Students can switch it to Simplified Chinese (简体) or Traditional Chinese (繁體).
 
 ## Learning objectives
 
@@ -36,7 +36,7 @@ Suggested flow for the fuller lesson:
 
 ## Deployment
 
-- **Unplugged cards:** print `unplugged/INT6064_umbrella_unplugged_cards.pdf` in colour, A4 landscape, preferably on thicker paper. Cut out the six cards. Copy one scenario board (page 5) per pair. Do **not** give students the teacher answer page (page 6). Black-and-white printing still works: IF is a sharp rectangle, THEN is rounded, ELSE has a dashed border, and the condition card has a double border.
+- **Unplugged cards:** print the English set `unplugged/INT6064_umbrella_unplugged_cards.pdf` in colour, A4 landscape, preferably on thicker paper. The same English file is also saved as `unplugged/INT6064_umbrella_unplugged_cards_en.pdf`. Cut out the six cards. Copy one scenario board (page 5) per pair. Do **not** give students the teacher answer page (page 6). Black-and-white printing still works: IF is a sharp rectangle, THEN is rounded, ELSE has a dashed border, and the condition card has a double border. For a local class that needs Traditional Chinese action labels, the matching phrases are 帶上雨傘 and 把傘留在家裡.
 - **Parsons page:** open `artifact/parsons-umbrella.html` in Chrome, Edge, or Firefox. Double-click the file, or from the `artifact` folder run `python3 -m http.server 8000` and visit `http://localhost:8000/parsons-umbrella.html`. No account, no installation, and no paid API are required. For a consistent filming layout, click **Demo shuffle** (演示用打乱 after switching to 简体, or 示範用打亂 in 繁體) or open the file with `?demo=1`.
 - **Python extension:** Python 3 is optional and used only for the Use–Modify challenge. Run `python3 umbrella_decision.py` and type `yes` or `no`. Run `python3 test_umbrella_decision.py` to confirm both branches.
 - **Grouping:** pairs for Unplugged; individuals or pairs at a computer for Parsons.
