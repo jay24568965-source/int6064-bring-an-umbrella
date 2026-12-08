@@ -19,7 +19,6 @@ The 3-minute teaching video is a key segment of a normal lesson, not a full 40-m
 | `artifact/test_umbrella_decision.py` | Tests: yes → bring an umbrella; no → leave it |
 | `artifact/test_parsons_page.py` | Structural checks for the Parsons page |
 | `unplugged/INT6064_umbrella_unplugged_cards.pdf` | Default printable cards and scenario board, English edition (6 A4 landscape pages) |
-| `unplugged/INT6064_umbrella_unplugged_cards_en.pdf` | The same English card set, with the language in the filename |
 | `unplugged/unplugged-cards-and-board.html` | Editable English print source for the PDF |
 | `docs/teacher-notes.md` | Deployment, scaffolding, differentiation, common issues |
 | `docs/short-descriptive-paragraph.md` | English paragraph, **213 words** |
@@ -49,7 +48,7 @@ On the page: put unused distractors back on the left, press **Check**, predict t
 
 ## How to print the Unplugged cards
 
-1. Open the English cards in `unplugged/INT6064_umbrella_unplugged_cards.pdf` (the same file is also `unplugged/INT6064_umbrella_unplugged_cards_en.pdf`).
+1. Open the English cards in `unplugged/INT6064_umbrella_unplugged_cards.pdf`.
 2. Print in colour, A4 **landscape**, one set of cards plus one scenario board (page 5) per pair.
 3. Do not hand out page 6 (teacher answer key).
 4. To edit layout or wording, change `unplugged/unplugged-cards-and-board.html` and reprint to PDF from the browser.
