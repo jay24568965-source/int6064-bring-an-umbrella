@@ -24,7 +24,7 @@ The 3-minute teaching video is a key segment of a normal lesson, not a full 40-m
 | `docs/short-descriptive-paragraph.md` | English paragraph, **213 words** |
 | `docs/ai-use-appendix.md` | Short, honest AI-use note (not part of the 213 words) |
 | `docs/INT6064_Individual_Pedagogical_Artifact_SU_JUNHUA.md` | Official example structure (Title / Artifact / Teacher Notes / Paragraph). A Word copy is the `.docx` beside it |
-| `slides/INT6064_Individual_Teaching_Module_SU_JUNHUA.pptx` | Presentation slides for the individual teaching module (not the coding artifact) |
+| `slides/INT6064_Individual Teaching Module_SU JUNHUA.pptx` | Presentation slides for the individual teaching module (not the coding artifact) |
 
 ## How to open the Parsons page
 
